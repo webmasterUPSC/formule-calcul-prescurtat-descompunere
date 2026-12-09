@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clasa a VII-a • Lecție ERRE: Formule de calcul prescurtat și descompunerea în factori</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    .math-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .term-a {
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .term-b {
+      color: #ea580c;
+      font-weight: 700;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- BARA DE NAVIGARE & ANTET -->
+  <header class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-1">
+            <span class="bg-indigo-700/70 px-2.5 py-0.5 rounded-full border border-indigo-400/30">Clasa a VII-a • Total: 90 min (Ora 1: Sinteză + Ora 2: Sinteză Integrativă)</span>
+            <span class="bg-amber-500/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/30">Pregătire Evaluare Sumativă</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Formule de calcul prescurtat și descompunerea în factori
+          </h1>
+        </div>
+
+        <nav class="no-print flex flex-wrap items-center gap-2">
+          <a href="#evocare" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-900 font-bold text-xs flex items-center justify-center">E</span>
+            Evocare
+          </a>
+          <a href="#realizarea-sensului" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-sky-400 text-slate-900 font-bold text-xs flex items-center justify-center">R</span>
+            Sens (Formule)
+          </a>
+          <a href="#reflectie" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-400 text-slate-900 font-bold text-xs flex items-center justify-center">R</span>
+            Reflecție
+          </a>
+          <a href="#extindere" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-rose-400 text-slate-900 font-bold text-xs flex items-center justify-center">E</span>
+            Extindere & QR
+          </a>
+          <button onclick="toggleTrapsModal()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow transition cursor-pointer">
+            ⚠ Capcane frecvente!
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-900 text-sm font-semibold shadow transition cursor-pointer">
+            🖨 Tipărește Fișa
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANOU CAPCANE FRECVENTE -->
+  <div id="trapsBanner" class="hidden bg-rose-50 border-b-2 border-rose-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-rose-900 flex items-center gap-2">
+            🚨 De ce greșesc elevii clasei a VII-a cel mai des? (Cele 3 capcane clasice)
+          </h2>
+          <p class="text-sm text-rose-800">Verifică aceste 3 puncte înainte de evaluarea sumativă:</p>
+        </div>
+        <button onclick="toggleTrapsModal()" class="text-rose-700 hover:text-rose-950 font-bold text-sm px-3 py-1 rounded bg-rose-200/60 cursor-pointer">Închide ✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-rose-600 mb-1">Capcana #1: „Lipsa termenului 2ab”</div>
+          <div class="math-font text-sm bg-rose-100/70 text-rose-900 p-2 rounded mb-2 line-through">
+            (a + b)² = a² + b² ❌
+          </div>
+          <div class="math-font text-sm bg-emerald-100 text-emerald-900 p-2 rounded font-bold">
+            (a + b)² = a² + 2ab + b² ✅
+          </div>
+          <p class="text-xs text-slate-600 mt-2"><strong>De ce?</strong> <span class="math-font">(a + b)(a + b) = a² + ab + ba + b²</span>. Apar <strong>două</strong> produse <span class="math-font">ab</span>!</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-rose-600 mb-1">Capcana #2: „Ridicarea la putere a coeficientului”</div>
+          <div class="math-font text-sm bg-rose-100/70 text-rose-900 p-2 rounded mb-2 line-through">
+            (3x)² = 3x² ❌
+          </div>
+          <div class="math-font text-sm bg-emerald-100 text-emerald-900 p-2 rounded font-bold">
+            (3x)² = 3² · x² = 9x² ✅
+          </div>
+          <p class="text-xs text-slate-600 mt-2"><strong>De ce?</strong> Ridicăm la pătrat <strong>fiecare factor</strong> din produs: și numărul, și litera.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm">
+          <div class="text-xs font-bold uppercase text-rose-600 mb-1">Capcana #3: „Semnul minus în fața parantezei”</div>
+          <div class="math-font text-sm bg-rose-100/70 text-rose-900 p-2 rounded mb-2 line-through">
+            10 − (x − 2)² = 10 − x² − 4x + 4 ❌
+          </div>
+          <div class="math-font text-sm bg-emerald-100 text-emerald-900 p-2 rounded font-bold">
+            10 − (x² − 4x + 4) = 10 − x² + 4x − 4 ✅
+          </div>
+          <p class="text-xs text-slate-600 mt-2"><strong>Regulă:</strong> Când ai <span class="math-font">−</span> în față, păstrezi paranteza până aplici formula, apoi schimbi semnele!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- ========================================================= -->
+    <!-- ETAPA 1: EVOCARE (15 MIN)                                 -->
+    <!-- ========================================================= -->
+    <section id="evocare" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow-md">E</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Ora 1: Sinteză • 15 minute</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Evocare: De ce ne ajută aceste formule în viața reală?</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Situația 1: Problema terasei + IMAGINE ILUSTRATIVĂ SVG -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3">
+              🏠 Situație din cotidian #1: Extinderea unei terase
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Cum calculăm gresia necesară când mărim o curte pătrată?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              O curte pătrată are latura de <span class="term-a">a = 4 m</span> (<span class="math-font">aria = 4² = 16 m²</span>). Se prelungește cu încă <span class="term-b">b = 1 m</span> atât pe lungime, cât și pe lățime, pentru a rămâne pătrată (<span class="math-font">4 + 1 = 5 m</span>).
+            </p>
+
+            <!-- ILUSTRAȚIE VIZUALĂ A TERASEI (SVG INTEGRAT) -->
+            <div class="mb-4 bg-gradient-to-br from-slate-50 to-amber-50/40 rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wide text-slate-600">📐 Schița vizuală a suprafeței extinse</span>
+                <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Suprafața nouă = Zonele colorate</span>
+              </div>
+              <svg viewBox="0 0 460 245" class="w-full h-auto max-h-60 mx-auto" role="img" aria-label="Schița suprafeței pătrate extinse de la 4m la 5m">
+                <defs>
+                  <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#94a3b8" stroke-width="0.6" stroke-opacity="0.35"/>
+                  </pattern>
+                </defs>
+
+                <!-- Pătratul inițial a^2 -->
+                <rect x="42" y="32" width="144" height="144" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                <rect x="42" y="32" width="144" height="144" rx="4" fill="url(#gridPattern)"/>
+                <text x="114" y="96" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">Partea veche</text>
+                <text x="114" y="114" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">a² = 4×4 = 16 m²</text>
+
+                <!-- Banda dreapta a*b -->
+                <rect x="186" y="32" width="38" height="144" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                <text x="205" y="100" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800" transform="rotate(-90 205 104)">a·b = 4 m²</text>
+
+                <!-- Banda jos a*b -->
+                <rect x="42" y="176" width="144" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                <text x="114" y="199" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800">Fâșie nouă: a·b = 4 m²</text>
+
+                <!-- Colțul dreapta-jos b^2 -->
+                <rect x="186" y="176" width="38" height="38" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+                <text x="205" y="199" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800">b²=1</text>
+
+                <!-- Cote sus -->
+                <line x1="42" y1="20" x2="186" y2="20" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="114" y="14" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">a = 4 m</text>
+                <line x1="186" y1="20" x2="224" y2="20" stroke="#ea580c" stroke-width="1.8"/>
+                <text x="205" y="14" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="700">b = 1 m</text>
+
+                <!-- Cote stânga -->
+                <text x="22" y="106" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700" transform="rotate(-90 22 106)">a = 4 m</text>
+                <text x="22" y="198" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">b=1m</text>
+
+                <!-- Legendă explicativă în dreapta -->
+                <g transform="translate(245, 36)">
+                  <rect x="0" y="0" width="202" height="178" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <text x="14" y="24" fill="#0f172a" font-size="12" font-weight="800">De ce (4 + 1)² = 25 m²?</text>
+                  
+                  <rect x="14" y="38" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                  <text x="34" y="49" fill="#334155" font-size="11" font-weight="600">Partea veche (a²): 16 m²</text>
+
+                  <rect x="14" y="64" width="14" height="14" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+                  <text x="34" y="75" fill="#065f46" font-size="11" font-weight="700">2 fâșii (2·a·b): 2×4 = 8 m²</text>
+
+                  <rect x="14" y="90" width="14" height="14" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+                  <text x="34" y="101" fill="#9a3412" font-size="11" font-weight="700">Colțul (b²): 1×1 = 1 m²</text>
+
+                  <line x1="14" y1="118" x2="188" y2="118" stroke="#cbd5e1" stroke-width="1"/>
+                  <text x="14" y="138" fill="#0f172a" font-size="11.5" font-weight="800">Suprafața adăugată:</text>
+                  <text x="14" y="157" fill="#059669" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">2ab + b² = 8 + 1 = 9 m²</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2 text-sm">
+            <div class="font-semibold text-slate-800">Câți metri pătrați de gresie nouă se adaugă?</div>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>Nu se adaugă doar un pătrățel de <span class="math-font">1 × 1 = 1 m²</span>.</li>
+              <li>Se adaugă <strong>două fâșii dreptunghiulare</strong> de câte <span class="math-font">4 × 1 = 4 m²</span> (<span class="math-font font-semibold text-emerald-700">2 · 4 · 1 = 8 m²</span>) PLUS colțul de <span class="term-b">1² = 1 m²</span>.</li>
+              <li><strong>Suprafața nouă:</strong> <span class="math-font font-bold text-indigo-700">8 + 1 = 9 m²</span>, iar suprafața totală este <span class="math-font">16 + 9 = 25 m² = 5²</span>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Situația 2: Calcul rapid -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-bold mb-3">
+              ⚡ Situație din cotidian #2: Calcul rapid fără foaie sau calculator
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Calculează rapid folosind formulele!</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Formulele de calcul prescurtat ne ajută să calculăm mai ușor când descompunem numerele în sume sau diferențe:
+            </p>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="math-font font-bold text-slate-800">Calculează: <span class="text-indigo-600">99 × 101</span></span>
+                  <button onclick="revealTrick('trick1')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Arată calculul</button>
+                </div>
+                <div id="trick1" class="hidden mt-2 pt-2 border-t border-slate-200 text-sm text-slate-700 math-font">
+                  99 × 101 = (100 − 1)(100 + 1) = 100² − 1² = 10000 − 1 = <strong class="text-emerald-700">9999</strong>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="math-font font-bold text-slate-800">Calculează: <span class="text-indigo-600">51²</span></span>
+                  <button onclick="revealTrick('trick2')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700 cursor-pointer">Arată calculul</button>
+                </div>
+                <div id="trick2" class="hidden mt-2 pt-2 border-t border-slate-200 text-sm text-slate-700 math-font">
+                  51² = (50 + 1)² = 50² + 2·50·1 + 1² = 2500 + 100 + 1 = <strong class="text-emerald-700">2601</strong>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="math-font font-bold text-slate-800">Calculează: <span class="text-indigo-600">48² − 47²</span></span>
+                  <button onclick="revealTrick('trick3')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-orange-600 text-white hover:bg-orange-700 cursor-pointer">Arată calculul</button>
+                </div>
+                <div id="trick3" class="hidden mt-2 pt-2 border-t border-slate-200 text-sm text-slate-700 math-font">
+                  48² − 47² = (48 − 47)(48 + 47) = 1 · 95 = <strong class="text-emerald-700">95</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <span>💡 Înlocuim numerele apropiate de zeci/sute cu sume sau diferențe ușor de ridicat la pătrat.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz de încălzire (Evocare) -->
+      <div class="mt-6 bg-amber-50/80 border border-amber-200 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-800">⚡ Încălzire rapidă</span>
+            <p class="text-sm font-semibold text-slate-800 mt-0.5">
+              Dacă o parcelă pătrată are latura de <span class="math-font">(x + 3)</span> m, care este expresia algebrică a ariei ei?
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="checkWarmup(this, false)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm math-font font-semibold hover:bg-slate-100 cursor-pointer">x² + 9</button>
+            <button onclick="checkWarmup(this, true)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm math-font font-semibold hover:bg-slate-100 cursor-pointer">x² + 6x + 9</button>
+            <button onclick="checkWarmup(this, false)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm math-font font-semibold hover:bg-slate-100 cursor-pointer">x² + 3x + 9</button>
+          </div>
+        </div>
+        <div id="warmupFeedback" class="hidden mt-3 text-sm font-medium"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ETAPA 2: REALIZAREA SENSULUI (30 MIN)                     -->
+    <!-- ========================================================= -->
+    <section id="realizarea-sensului" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">R</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Ora 1: Sinteză • 30 minute</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Realizarea Sensului: Vizualizăm și Sistematizăm Formulele</h2>
+        </div>
+      </div>
+
+      <!-- LABORATOR GEOMETRIC INTERACTIV PENTRU (a+b)^2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-8">
+        <div class="flex flex-col lg:flex-row gap-8 items-center">
+          <div class="w-full lg:w-1/2">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-2">
+              🔬 Laborator Vizual Interactiv: De ce apare 2ab?
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Pătratul unei sume: <span class="math-font">(<span class="term-a">a</span> + <span class="term-b">b</span>)²</span></h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Modifică valorile lui <span class="term-a">a</span> și <span class="term-b">b</span> pentru a observa cum se descompune aria pătratului mare:
+            </p>
+
+            <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span class="term-a">a = <span id="valA">4</span></span>
+                  <span class="text-slate-500">a² = <span id="areaA2">16</span></span>
+                </div>
+                <input id="sliderA" type="range" min="2" max="6" value="4" oninput="updateGeometry()" class="w-full accent-blue-600 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span class="term-b">b = <span id="valB">2</span></span>
+                  <span class="text-slate-500">b² = <span id="areaB2">4</span></span>
+                </div>
+                <input id="sliderB" type="range" min="1" max="4" value="2" oninput="updateGeometry()" class="w-full accent-orange-600 cursor-pointer">
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-indigo-950 text-white math-font text-sm sm:text-base space-y-1">
+              <div>(<span id="fA" class="text-blue-300 font-bold">4</span> + <span id="fB" class="text-orange-300 font-bold">2</span>)² = <span id="fA2" class="text-blue-300">4²</span> + 2·<span id="fMid" class="text-emerald-300">4·2</span> + <span id="fB2" class="text-orange-300">2²</span></div>
+              <div class="text-indigo-200 text-xs sm:text-sm">= <span id="calcA2">16</span> + <span id="calc2AB" class="text-emerald-300 font-bold">16</span> + <span id="calcB2">4</span> = <span id="calcTotal" class="text-amber-300 font-extrabold text-base">36</span></div>
+            </div>
+          </div>
+
+          <!-- Pătratul dinamic -->
+          <div class="w-full lg:w-1/2 flex flex-col items-center">
+            <div id="squareContainer" class="border-2 border-slate-800 rounded-lg overflow-hidden shadow-md transition-all duration-200" style="width: 300px; height: 300px; display: grid;">
+              <div id="boxA2" class="bg-blue-500/90 text-white flex flex-col items-center justify-center border-r-2 border-b-2 border-slate-800 font-bold text-sm p-1 text-center">
+                <span>a²</span>
+                <span id="labelA2" class="text-xs font-normal opacity-90">16</span>
+              </div>
+              <div id="boxAB1" class="bg-emerald-500/90 text-white flex flex-col items-center justify-center border-b-2 border-slate-800 font-bold text-xs p-1 text-center">
+                <span>a·b</span>
+                <span id="labelAB1" class="text-xs font-normal opacity-90">8</span>
+              </div>
+              <div id="boxAB2" class="bg-emerald-500/90 text-white flex flex-col items-center justify-center border-r-2 border-slate-800 font-bold text-xs p-1 text-center">
+                <span>a·b</span>
+                <span id="labelAB2" class="text-xs font-normal opacity-90">8</span>
+              </div>
+              <div id="boxB2" class="bg-orange-500/90 text-white flex flex-col items-center justify-center font-bold text-xs p-1 text-center">
+                <span>b²</span>
+                <span id="labelB2" class="text-xs font-normal opacity-90">4</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mt-3 text-xs font-semibold">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-500 inline-block"></span> a²</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> 2ab (două dreptunghiuri a·b)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-orange-500 inline-block"></span> b²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CELE 5 REPERE DIN CURRICULUM (CLASA A VII-A) -->
+      <h3 class="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+        📚 Formule de calcul prescurtat și descompunerea în factori (Clasa a VII-a)
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        <!-- Repere 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">1. Înmulțirea expresiilor algebrice</span>
+          </div>
+          <div class="math-font text-sm bg-slate-900 text-white p-3 rounded-xl mb-3 space-y-1">
+            <div><span class="text-blue-300">a</span>(<span class="text-orange-300">b</span> ± <span class="text-emerald-300">c</span>) = ab ± ac</div>
+            <div>(a + b)(c + d) = ac + ad + bc + bd</div>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Înmulțim fiecare termen din prima paranteză cu fiecare termen din a doua paranteză, apoi reducem termenii asemenea.</p>
+          <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-xs math-font">
+            <strong>Ex:</strong> (x + 2)(x − 5) = x² − 5x + 2x − 10 = <strong>x² − 3x − 10</strong>
+          </div>
+        </div>
+
+        <!-- Repere 2 -->
+        <div class="bg-white rounded-2xl border-2 border-blue-200 p-5 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-bold">2. Pătratul unei sume / diferențe</span>
+          </div>
+          <div class="math-font text-sm bg-blue-950 text-white p-3 rounded-xl mb-3 space-y-1">
+            <div>(<span class="text-blue-300">a</span> + <span class="text-orange-300">b</span>)² = <span class="text-blue-300">a²</span> + <span class="text-emerald-300">2ab</span> + <span class="text-orange-300">b²</span></div>
+            <div>(<span class="text-blue-300">a</span> − <span class="text-orange-300">b</span>)² = <span class="text-blue-300">a²</span> − <span class="text-emerald-300">2ab</span> + <span class="text-orange-300">b²</span></div>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Pătratul primului termen ± dublul produsului celor doi termeni + pătratul celui de-al doilea termen.</p>
+          <div class="bg-blue-50/70 p-2.5 rounded-lg border border-blue-200 text-xs math-font">
+            <strong>Ex:</strong> (2x − 3)² = (2x)² − 2·2x·3 + 3² = <strong>4x² − 12x + 9</strong>
+          </div>
+        </div>
+
+        <!-- Repere 3 -->
+        <div class="bg-white rounded-2xl border-2 border-orange-200 p-5 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-800 text-xs font-bold">3. Produsul sumei prin diferență</span>
+          </div>
+          <div class="math-font text-sm bg-orange-950 text-white p-3 rounded-xl mb-3">
+            <div>(<span class="text-blue-300">a</span> − <span class="text-orange-300">b</span>)(<span class="text-blue-300">a</span> + <span class="text-orange-300">b</span>) = <span class="text-blue-300">a²</span> − <span class="text-orange-300">b²</span></div>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Produsul dintre diferența și suma a doi termeni este egal cu diferența pătratelor lor.</p>
+          <div class="bg-orange-50/70 p-2.5 rounded-lg border border-orange-200 text-xs math-font">
+            <strong>Ex:</strong> (3x − 4)(3x + 4) = (3x)² − 4² = <strong>9x² − 16</strong>
+          </div>
+        </div>
+
+        <!-- Repere 4 -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-200 p-5 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">4. Scoaterea factorului comun & Grupare</span>
+          </div>
+          <div class="math-font text-sm bg-emerald-950 text-white p-3 rounded-xl mb-3 space-y-1">
+            <div>ab + ac = <span class="text-emerald-300">a</span>(b + c)</div>
+            <div>ax + ay + bx + by = (a + b)(x + y)</div>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">Identificăm factorul comun al termenilor sau grupăm convenabil termenii câte doi pentru a scoate factorul comun.</p>
+          <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 text-xs math-font">
+            <strong>Ex:</strong> 5x² − 15x = <strong>5x(x − 3)</strong>
+          </div>
+        </div>
+
+        <!-- Repere 5 -->
+        <div class="bg-white rounded-2xl border-2 border-purple-200 p-5 shadow-sm card-hover md:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-xs font-bold">5. Descompunerea în factori cu formulele de calcul prescurtat</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div class="math-font text-sm bg-purple-950 text-white p-3 rounded-xl">
+              <div class="text-xs text-purple-300 mb-1">Descompunere în formă de diferență de pătrate:</div>
+              <div>a² − b² = (a − b)(a + b)</div>
+            </div>
+            <div class="math-font text-sm bg-purple-950 text-white p-3 rounded-xl">
+              <div class="text-xs text-purple-300 mb-1">Restrângerea pătratului unei sume / diferențe:</div>
+              <div>a² ± 2ab + b² = (a ± b)²</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs math-font">
+            <div class="bg-purple-50 p-2.5 rounded-lg border border-purple-200">
+              <strong>Ex 1:</strong> 25x² − 49 = (5x)² − 7² = <strong>(5x − 7)(5x + 7)</strong>
+            </div>
+            <div class="bg-purple-50 p-2.5 rounded-lg border border-purple-200">
+              <strong>Ex 2:</strong> x² + 10x + 25 = x² + 2·x·5 + 5² = <strong>(x + 5)²</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GHID DE ALEGERE A METODEI LA DESCOMPUNEREA ÎN FACTORI -->
+      <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-300">🧭 Ghid pentru Evaluarea Sumativă</span>
+            <h3 class="text-xl font-extrabold">Cum aleg metoda de descompunere a unei expresii algebrice în produs de factori?</h3>
+          </div>
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-lg text-indigo-200">Întâi verifică dacă există factor comun!</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">1️⃣ Expresia are 2 TERMENI</div>
+            <p class="text-xs text-slate-200 mb-2">Verificăm diferența de pătrate:</p>
+            <div class="math-font text-sm bg-black/30 p-2.5 rounded-lg text-amber-200">
+              A² − B² = (A − B)(A + B)
+            </div>
+            <p class="text-xs text-slate-300 mt-2">Ex: <span class="math-font">3x² − 12 = 3(x² − 4) = 3(x − 2)(x + 2)</span></p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-emerald-300 font-extrabold text-sm mb-1">2️⃣ Expresia are 3 TERMENI</div>
+            <p class="text-xs text-slate-200 mb-2">Restrângem pătratul unei sume sau diferențe:</p>
+            <div class="math-font text-sm bg-black/30 p-2.5 rounded-lg text-emerald-200">
+              A² ± 2AB + B² = (A ± B)²
+            </div>
+            <p class="text-xs text-slate-300 mt-2">Ex: <span class="math-font">4x² − 12x + 9 = (2x − 3)²</span></p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-sky-300 font-extrabold text-sm mb-1">3️⃣ Expresia are 4 TERMENI</div>
+            <p class="text-xs text-slate-200 mb-2">Aplicăm gruparea termenilor (de obicei 2 câte 2):</p>
+            <div class="math-font text-sm bg-black/30 p-2.5 rounded-lg text-sky-200">
+              (ax + ay) + (bx + by) = (a + b)(x + y)
+            </div>
+            <p class="text-xs text-slate-300 mt-2">Ex: <span class="math-font">x³ + x² + x + 1 = x²(x + 1) + (x + 1) = (x + 1)(x² + 1)</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ETAPA 3: REFLECȚIE (30 MIN - ORA 2 INTEGRATIVĂ)           -->
+    <!-- ========================================================= -->
+    <section id="reflectie" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">R</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ora 2: Sinteză Integrativă • 30 minute</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Reflecție: Antrenament Integrativ & Probleme din Cotidian</h2>
+        </div>
+      </div>
+
+      <!-- Antrenament interactiv pe niveluri -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 mb-6">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">🎯 Antrenament Interactiv (Verifică-ți cunoștințele!)</h3>
+            <p class="text-xs text-slate-600">Selectează răspunsul corect la fiecare exercițiu. Primești explicația pas cu pas imediat.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm">
+              Scor: <span id="quizScore">0</span> / <span id="quizTotal">6</span>
+            </span>
+            <button onclick="resetQuiz()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Resetează</button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Itemii sunt generați dinamic prin JS -->
+        </div>
+      </div>
+
+      <!-- Probleme integrative din cotidian (Ora 2) -->
+      <h3 class="text-xl font-extrabold text-slate-900 mb-4">🌍 Probleme Integrative din Cotidian (Nivel Evaluare Sumativă)</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Problema 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-2">
+            🏊 Problema Aplicativă #1 (Amenajare)
+          </span>
+          <h4 class="font-bold text-slate-900 mb-2">Bordura din jurul unui bazin pătrat</h4>
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            Un bazin pătrat are latura interioară de <span class="math-font font-bold">(2x − 1)</span> m. În jurul lui se amenajează o bordură, astfel încât pătratul exterior are latura de <span class="math-font font-bold">(2x + 3)</span> m (<span class="math-font">x &gt; 1</span>).
+            <br><strong>a)</strong> Scrie expresia algebrică a ariei bordurii, adusă la forma cea mai simplă.
+            <br><strong>b)</strong> Calculează aria bordurii pentru <span class="math-font">x = 3</span>.
+          </p>
+          <button onclick="toggleSolution('solCotidian1')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
+            Vezi rezolvarea pas cu pas
+          </button>
+          <div id="solCotidian1" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 math-font">
+            <div><strong>a) Aria bordurii</strong> = Aria pătratului mare − Aria bazinului:</div>
+            <div>A = (2x + 3)² − (2x − 1)²</div>
+            <div class="text-indigo-700">Aplicăm pătratul sumei și al diferenței:</div>
+            <div>A = (4x² + 12x + 9) − (4x² − 4x + 1)</div>
+            <div>A = 4x² + 12x + 9 − 4x² + 4x − 1 = <strong>16x + 8 (m²)</strong></div>
+            <div><strong>b) Pentru x = 3:</strong> A = 16 · 3 + 8 = 48 + 8 = <strong>56 m²</strong>.</div>
+          </div>
+        </div>
+
+        <!-- Problema 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-2">
+            🛒 Problema Aplicativă #2 (Calcule procentuale și formule)
+          </span>
+          <h4 class="font-bold text-slate-900 mb-2">Scumpire urmată de reducere cu același procent</h4>
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            Un produs costă <span class="math-font font-bold">1000 lei</span>. Prețul se majorează mai întâi cu <span class="math-font font-bold">x%</span>, iar apoi noul preț se reduce cu <span class="math-font font-bold">x%</span>.
+            <br><strong>a)</strong> Scrie formula prețului final folosind o formulă de calcul prescurtat.
+            <br><strong>b)</strong> Află prețul final pentru <span class="math-font">x = 20</span> și compară-l cu prețul inițial.
+          </p>
+          <button onclick="toggleSolution('solCotidian2')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer">
+            Vezi rezolvarea pas cu pas
+          </button>
+          <div id="solCotidian2" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 math-font">
+            <div><strong>a) Prețul final:</strong></div>
+            <div>P = 1000 · (1 + x/100) · (1 − x/100)</div>
+            <div>Aplicăm (a + b)(a − b) = a² − b²:</div>
+            <div>P = 1000 · (1 − x²/10000) = <strong>1000 − x²/10 (lei)</strong></div>
+            <div><strong>b) Pentru x = 20:</strong> P = 1000 − 400/10 = 1000 − 40 = <strong>960 lei</strong>.</div>
+            <div>Prețul final (960 lei) este mai mic decât prețul inițial (1000 lei).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ETAPA 4: EXTINDERE & FIȘE CU CODURI QR (15 MIN)           -->
+    <!-- ========================================================= -->
+    <section id="extindere" class="scroll-mt-24 print-break">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow-md">E</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Ora 2: Sinteză Integrativă • 15 minute + Acasă</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Extindere: Fișe Diferențiate cu Coduri QR & Model Evaluare Sumativă</h2>
+        </div>
+      </div>
+
+      <!-- Generator / Personalizator Link QR pentru Profesor -->
+      <div class="no-print bg-indigo-50 border border-indigo-200 rounded-2xl p-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-2">
+              📱 Cum funcționează Codurile QR de pe fișe?
+            </h3>
+            <p class="text-xs text-indigo-800 mt-1">
+              Fiecare fișă are un <strong>Cod QR generat automat</strong>. După ce publici pagina pe GitHub Pages, introdu linkul paginii mai jos pentru a actualiza codurile QR înainte de a tipări fișele.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+            <input id="baseUrlInput" type="text" placeholder="Ex: https://utilizator.github.io/lectie-clasa7/" class="px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button onclick="regenerateAllQRs()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold whitespace-nowrap cursor-pointer">
+              Actualizează QR-urile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 FIȘE DIFERENȚIATE + 1 MODEL EVALUARE SUMATIVĂ CU QR -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- FIȘA 1: NIVEL DE BAZĂ -->
+        <div id="fisa-1" class="bg-white rounded-2xl border-2 border-emerald-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">FIȘA 1 • Nivel de Bază</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">„Aplicarea directă a formulelor și scoaterea factorului comun”</h3>
+                <p class="text-xs text-slate-500">Scanează codul QR pentru verificare:</p>
+              </div>
+              <div class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200 shrink-0">
+                <div id="qr-fisa1" class="w-24 h-24 flex items-center justify-center"></div>
+                <span class="text-[10px] font-bold text-slate-500 mt-1">QR FIȘA 1</span>
+              </div>
+            </div>
+
+            <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 math-font bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <li>Efectuează produsul: <br><span class="text-slate-900 font-semibold">a) 3x(2x − 5) &nbsp;&nbsp; b) (x + 4)(x − 2)</span></li>
+              <li>Calculează pătratul sumei / diferenței: <br><span class="text-slate-900 font-semibold">a) (x + 6)² &nbsp;&nbsp; b) (y − 5)²</span></li>
+              <li>Aplică formula diferenței de pătrate: <br><span class="text-slate-900 font-semibold">a) (x − 7)(x + 7) &nbsp;&nbsp; b) (2a + 1)(2a − 1)</span></li>
+              <li>Scoate factorul comun: <br><span class="text-slate-900 font-semibold">a) 4x + 12 &nbsp;&nbsp; b) 7a² − 14a</span></li>
+              <li>Descompune în produs de factori: <br><span class="text-slate-900 font-semibold">a) x² − 36 &nbsp;&nbsp; b) x² + 8x + 16</span></li>
+            </ol>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="toggleSolution('ans-fisa1')" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">👁 Arată / Ascunde răspunsurile Fișei 1</button>
+            <div id="ans-fisa1" class="hidden mt-2 text-xs math-font bg-emerald-50 text-emerald-950 p-3 rounded-lg">
+              1) a) 6x² − 15x; b) x² + 2x − 8 | 2) a) x² + 12x + 36; b) y² − 10y + 25 | 3) a) x² − 49; b) 4a² − 1 | 4) a) 4(x + 3); b) 7a(a − 2) | 5) a) (x − 6)(x + 6); b) (x + 4)²
+            </div>
+          </div>
+        </div>
+
+        <!-- FIȘA 2: NIVEL STANDARD -->
+        <div id="fisa-2" class="bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">FIȘA 2 • Nivel Standard</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">„Simplificarea expresiilor și gruparea termenilor”</h3>
+                <p class="text-xs text-slate-500">Scanează codul QR pentru verificare:</p>
+              </div>
+              <div class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200 shrink-0">
+                <div id="qr-fisa2" class="w-24 h-24 flex items-center justify-center"></div>
+                <span class="text-[10px] font-bold text-slate-500 mt-1">QR FIȘA 2</span>
+              </div>
+            </div>
+
+            <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 math-font bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <li>Simplifică expresia: <br><span class="text-slate-900 font-semibold">(3x − 2)² − (3x − 1)(3x + 1)</span></li>
+              <li>Descompune prin gruparea termenilor: <br><span class="text-slate-900 font-semibold">ax + ay − 3x − 3y</span></li>
+              <li>Descompune în produs de factori: <br><span class="text-slate-900 font-semibold">a) 5x² − 20 &nbsp;&nbsp; b) 9a² − 24a + 16</span></li>
+              <li>Rezolvă ecuația în ℝ: <br><span class="text-slate-900 font-semibold">(x − 4)² − x(x + 2) = 6</span></li>
+              <li>Calculează mai ușor: <br><span class="text-slate-900 font-semibold">(73² − 27²) : 46</span></li>
+            </ol>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="toggleSolution('ans-fisa2')" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">👁 Arată / Ascunde răspunsurile Fișei 2</button>
+            <div id="ans-fisa2" class="hidden mt-2 text-xs math-font bg-blue-50 text-blue-950 p-3 rounded-lg">
+              1) −12x + 5 | 2) (x + y)(a − 3) | 3) a) 5(x − 2)(x + 2); b) (3a − 4)² | 4) −10x = −10 ⇒ x = 1 | 5) (73−27)(73+27) : 46 = (46·100) : 46 = 100
+            </div>
+          </div>
+        </div>
+
+        <!-- FIȘA 3: NIVEL DE PERFORMANȚĂ -->
+        <div id="fisa-3" class="bg-white rounded-2xl border-2 border-purple-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">FIȘA 3 • Nivel Avansat</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">„Descompuneri combinate și aplicații”</h3>
+                <p class="text-xs text-slate-500">Scanează codul QR pentru verificare:</p>
+              </div>
+              <div class="flex flex-col items-center bg-slate-50 p-2 rounded-xl border border-slate-200 shrink-0">
+                <div id="qr-fisa3" class="w-24 h-24 flex items-center justify-center"></div>
+                <span class="text-[10px] font-bold text-slate-500 mt-1">QR FIȘA 3</span>
+              </div>
+            </div>
+
+            <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 math-font bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <li>Descompune în factori: <br><span class="text-slate-900 font-semibold">a) x⁴ − 16 &nbsp;&nbsp; b) x² − y² + 4y − 4</span></li>
+              <li>Arată că expresia <span class="text-slate-900 font-semibold">E(x) = x² − 6x + 11</span> ia doar valori strict pozitive pentru orice x ∈ ℝ.</li>
+              <li>Știind că <span class="text-slate-900 font-semibold">a + b = 7</span> și <span class="text-slate-900 font-semibold">ab = 10</span>, află valoarea expresiei <span class="text-slate-900 font-semibold">a² + b²</span>.</li>
+              <li>Rezolvă ecuația în ℝ: <span class="text-slate-900 font-semibold">x³ − 9x = 0</span>.</li>
+            </ol>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <button onclick="toggleSolution('ans-fisa3')" class="text-xs font-bold text-purple-700 hover:underline cursor-pointer">👁 Arată / Ascunde răspunsurile Fișei 3</button>
+            <div id="ans-fisa3" class="hidden mt-2 text-xs math-font bg-purple-50 text-purple-950 p-3 rounded-lg">
+              1) a) (x² + 4)(x − 2)(x + 2); b) x² − (y − 2)² = (x − y + 2)(x + y − 2) | 2) E(x) = (x − 3)² + 2 ≥ 2 &gt; 0 | 3) a² + b² = (a + b)² − 2ab = 49 − 20 = 29 | 4) x(x − 3)(x + 3) = 0 ⇒ S = {−3, 0, 3}
+            </div>
+          </div>
+        </div>
+
+        <!-- FIȘA 4: SIMULARE EVALUARE SUMATIVĂ -->
+        <div id="fisa-evaluare" class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border-2 border-amber-300 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">MODEL EVALUARE SUMATIVĂ (30 puncte)</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">Test de Autoevaluare (Timp: 45 min)</h3>
+                <p class="text-xs text-slate-600">Scanează QR-ul pentru baremul de notare:</p>
+              </div>
+              <div class="flex flex-col items-center bg-white p-2 rounded-xl border border-amber-300 shrink-0">
+                <div id="qr-evaluare" class="w-24 h-24 flex items-center justify-center"></div>
+                <span class="text-[10px] font-bold text-amber-800 mt-1">QR BAREM TEST</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm text-slate-800 math-font bg-white/90 p-4 rounded-xl border border-amber-200">
+              <div><strong>Item 1 (6p):</strong> Aplică formulele: <br>a) (2x + 5)² = ______ &nbsp; b) (4y − 3)(4y + 3) = ______</div>
+              <div><strong>Item 2 (8p):</strong> Simplifică expresia: <br>E(x) = (x + 3)² − (x − 2)(x + 2) − 6x</div>
+              <div><strong>Item 3 (10p):</strong> Descompune în produs de factori: <br>a) 3a² − 27 &nbsp;&nbsp; b) x² − 14x + 49 &nbsp;&nbsp; c) 2x + 2y + ax + ay</div>
+              <div><strong>Item 4 (6p):</strong> Un teren pătrat cu latura <span class="font-bold">(x + 5) m</span> are aria egală cu aria unui dreptunghi de dimensiuni <span class="font-bold">(x + 12) m</span> și <span class="font-bold">x m</span>. Află latura pătratului.</div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-amber-200/70">
+            <button onclick="toggleSolution('ans-evaluare')" class="text-xs font-bold text-amber-900 hover:underline cursor-pointer">📋 Arată / Ascunde Baremul de Corectare</button>
+            <div id="ans-evaluare" class="hidden mt-2 text-xs math-font bg-white text-slate-900 p-3 rounded-lg border border-amber-200">
+              <strong>I1:</strong> a) 4x² + 20x + 25 (3p); b) 16y² − 9 (3p) | <strong>I2:</strong> (x² + 6x + 9) − (x² − 4) − 6x = 13 (8p) | <strong>I3:</strong> a) 3(a − 3)(a + 3) (3p); b) (x − 7)² (3p); c) (x + y)(2 + a) (4p) | <strong>I4:</strong> (x + 5)² = x(x + 12) ⇒ x² + 10x + 25 = x² + 12x ⇒ 2x = 25 ⇒ x = 12,5 m; Latura = 17,5 m (6p).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Resursă educațională interactivă • Matematică, Clasa a VII-a (Model ERRE – 90 min)</span>
+      <span>Pregătire pentru evaluarea sumativă</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPTURI INTERACTIVE -->
+  <script>
+    function toggleTrapsModal() {
+      document.getElementById('trapsBanner').classList.toggle('hidden');
+    }
+
+    function revealTrick(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function checkWarmup(btn, isCorrect) {
+      const fb = document.getElementById('warmupFeedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'mt-3 text-sm font-semibold text-emerald-800 bg-emerald-100 p-3 rounded-xl';
+        fb.innerHTML = '✅ Corect! (x + 3)² = x² + 2·x·3 + 3² = x² + 6x + 9.';
+      } else {
+        fb.className = 'mt-3 text-sm font-semibold text-rose-800 bg-rose-100 p-3 rounded-xl';
+        fb.innerHTML = '❌ Atenție! Pe lângă x² și 3² = 9, apare și dublul produsului: 2 · x · 3 = 6x.';
+      }
+    }
+
+    function updateGeometry() {
+      const a = parseInt(document.getElementById('sliderA').value);
+      const b = parseInt(document.getElementById('sliderB').value);
+      const total = a + b;
+
+      document.getElementById('valA').textContent = a;
+      document.getElementById('valB').textContent = b;
+      document.getElementById('areaA2').textContent = a * a;
+      document.getElementById('areaB2').textContent = b * b;
+
+      document.getElementById('fA').textContent = a;
+      document.getElementById('fB').textContent = b;
+      document.getElementById('fA2').textContent = `${a}²`;
+      document.getElementById('fMid').textContent = `${a}·${b}`;
+      document.getElementById('fB2').textContent = `${b}²`;
+
+      document.getElementById('calcA2').textContent = a * a;
+      document.getElementById('calc2AB').textContent = 2 * a * b;
+      document.getElementById('calcB2').textContent = b * b;
+      document.getElementById('calcTotal').textContent = total * total;
+
+      const container = document.getElementById('squareContainer');
+      const pctA = (a / total) * 100;
+      const pctB = (b / total) * 100;
+      container.style.gridTemplateColumns = `${pctA}% ${pctB}%`;
+      container.style.gridTemplateRows = `${pctA}% ${pctB}%`;
+
+      document.getElementById('labelA2').textContent = `${a}×${a} = ${a * a}`;
+      document.getElementById('labelAB1').textContent = `${a}×${b} = ${a * b}`;
+      document.getElementById('labelAB2').textContent = `${a}×${b} = ${a * b}`;
+      document.getElementById('labelB2').textContent = `${b}×${b} = ${b * b}`;
+    }
+
+    const quizData = [
+      {
+        level: 'Nivel 1 • Pătratul diferenței',
+        question: 'Dezvoltă expresia: (3x − 2)²',
+        options: ['9x² − 4', '9x² − 6x + 4', '9x² − 12x + 4', '3x² − 12x + 4'],
+        correct: 2,
+        explanation: '(3x)² − 2 · 3x · 2 + 2² = 9x² − 12x + 4.'
+      },
+      {
+        level: 'Nivel 1 • Diferența de pătrate',
+        question: 'Efectuează produsul: (5a − 3b)(5a + 3b)',
+        options: ['25a² − 9b²', '25a² + 9b²', '10a² − 6b²', '25a² − 30ab + 9b²'],
+        correct: 0,
+        explanation: 'Aplicăm (a − b)(a + b) = a² − b² ⇒ (5a)² − (3b)² = 25a² − 9b².'
+      },
+      {
+        level: 'Nivel 2 • Descompunere în factori',
+        question: 'Descompune în produs de factori: 2x² − 18',
+        options: ['2(x² − 9)', '2(x − 3)(x + 3)', '(2x − 6)(x + 3)', '2(x − 3)²'],
+        correct: 1,
+        explanation: 'Scoatem factorul comun 2 ⇒ 2(x² − 9), apoi aplicăm diferența de pătrate ⇒ 2(x − 3)(x + 3).'
+      },
+      {
+        level: 'Nivel 2 • Restrângerea pătratului',
+        question: 'Scrie sub formă de pătrat: 16x² + 24x + 9',
+        options: ['(4x + 3)²', '(8x + 3)²', '(4x − 3)²', '(4x + 9)²'],
+        correct: 0,
+        explanation: '16x² = (4x)², 9 = 3², iar 2 · 4x · 3 = 24x ⇒ (4x + 3)².'
+      },
+      {
+        level: 'Nivel 3 • Grupare',
+        question: 'Descompune prin grupare: xy + 2x + 3y + 6',
+        options: ['(x + 2)(y + 3)', '(x + 3)(y + 2)', '(x + 6)(y + 1)', 'x(y + 2) + 6'],
+        correct: 1,
+        explanation: 'x(y + 2) + 3(y + 2) = (y + 2)(x + 3).'
+      },
+      {
+        level: 'Nivel 3 • Sinteză integrativă',
+        question: 'Simplifică: (x + 2)² − (x − 2)²',
+        options: ['0', '8', '4x', '8x'],
+        correct: 3,
+        explanation: '(x² + 4x + 4) − (x² − 4x + 4) = x² + 4x + 4 − x² + 4x − 4 = 8x.'
+      }
+    ];
+
+    let score = 0;
+    let answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      document.getElementById('quizTotal').textContent = quizData.length;
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between';
+
+        let optionsHtml = item.options.map((opt, oIdx) => `
+          <button onclick="answerQuiz(${qIdx}, ${oIdx}, this)" id="q${qIdx}_opt${oIdx}"
+            class="w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-indigo-400 text-xs sm:text-sm math-font font-semibold transition cursor-pointer">
+            ${String.fromCharCode(65 + oIdx)}) ${opt}
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] font-bold uppercase text-indigo-700">${item.level}</span>
+            <p class="font-bold text-slate-900 text-sm sm:text-base mt-1 mb-3 math-font">${qIdx + 1}. ${item.question}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+          </div>
+          <div id="q${qIdx}_fb" class="hidden mt-3 p-2.5 rounded-lg text-xs font-medium"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuiz(qIdx, oIdx, btnEl) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const fb = document.getElementById(`q${qIdx}_fb`);
+      fb.classList.remove('hidden');
+
+      item.options.forEach((_, idx) => {
+        const b = document.getElementById(`q${qIdx}_opt${idx}`);
+        b.disabled = true;
+        b.classList.remove('hover:border-indigo-400');
+        if (idx === item.correct) {
+          b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+        }
+      });
+
+      if (oIdx === item.correct) {
+        score++;
+        document.getElementById('quizScore').textContent = score;
+        fb.className = 'mt-3 p-2.5 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-900';
+        fb.textContent = '✅ Corect! ' + item.explanation;
+      } else {
+        btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+        fb.className = 'mt-3 p-2.5 rounded-lg text-xs font-semibold bg-rose-100 text-rose-900';
+        fb.textContent = '❌ Greșit. ' + item.explanation;
+      }
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('quizScore').textContent = '0';
+      renderQuiz();
+    }
+
+    function toggleSolution(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function buildQR(elementId, urlText) {
+      const container = document.getElementById(elementId);
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: urlText,
+        width: 92,
+        height: 92,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function regenerateAllQRs() {
+      const inputVal = document.getElementById('baseUrlInput').value.trim();
+      let baseUrl = inputVal || window.location.href.split('#')[0];
+      if (baseUrl.startsWith('file://')) {
+        baseUrl = 'https://educatie-matematica.github.io/clasa7-formule/';
+      }
+
+      buildQR('qr-fisa1', `${baseUrl}#fisa-1`);
+      buildQR('qr-fisa2', `${baseUrl}#fisa-2`);
+      buildQR('qr-fisa3', `${baseUrl}#fisa-3`);
+      buildQR('qr-evaluare', `${baseUrl}#fisa-evaluare`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGeometry();
+      renderQuiz();
+      regenerateAllQRs();
+    });
+  </script>
+</body>
+</html>
